@@ -37,6 +37,9 @@ class Logic(QMainWindow, Ui_MainWindow):
         if not name.replace(' ', '').isalpha():
             self.label_message.setText('Name can only have letters and spaces.')
             return
+        if self.name_exists(name):
+            self.label_message.setText(f'{name} is already in the list.')
+            return
         if score_text == '':
             self.label_message.setText('Please enter a score.')
             return
@@ -58,6 +61,18 @@ class Logic(QMainWindow, Ui_MainWindow):
         self.input_name.clear()
         self.input_score.clear()
         self.input_name.setFocus()
+
+    def name_exists(self, name: str) -> bool:
+        """
+        Check if a student with this name is already in the list.
+        Capital letters don't matter, so "bob" and "Bob" count as the same name.
+        :param name: The name to look for.
+        :return: True if the name is already used, False if not.
+        """
+        for student in self.__students:
+            if student.get_name().lower() == name.lower():
+                return True
+        return False
 
     def clear_students(self) -> None:
         """Remove every student and save the empty list."""
